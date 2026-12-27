@@ -26,7 +26,10 @@ export class OfficeAddressService {
 
   async findAll() {
     try {
-      const data = await this.officeAddressModel.find().exec();
+      const data = await this.officeAddressModel
+        .find()
+        .sort({ sortOrder: 1 })
+        .exec();
 
       return {
         success: true,
@@ -38,7 +41,6 @@ export class OfficeAddressService {
       );
     }
   }
-
 
   async findOne(id: string) {
     try {

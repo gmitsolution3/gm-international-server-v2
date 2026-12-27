@@ -72,6 +72,7 @@ export class ScholarshipPackageController {
     );
   }
 
+   // patch update api => scholarship-package/api/v1/upd-whole-pkg/id
   @Put('upd-whole-pkg/:id')
   async updateWholePackage(@Param('id') id: string, @Body() body: any) {
     const { _id, ...payload } = body;
@@ -122,6 +123,23 @@ export class ScholarshipPackageController {
       country,
       city,
       program,
+    });
+  }
+
+  // scholarship-package/api/v1/get-filter-data-based-country/:country
+  @Get('get-filter-data-based-country')
+  async getCountry(
+    @Query('country') country: string,
+    @Query('city') city: string,
+    @Query('program') program: string,
+    @Query('intake') intake: string,
+  ) {
+    console.log("reatch")
+    return await this.scholarshipPackageService.getFindResult({
+      country,
+      city,
+      program,
+      intake
     });
   }
 }

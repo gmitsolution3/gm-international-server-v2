@@ -50,6 +50,10 @@ export class ScholarshipPackage {
   @Prop({ type: [String], default: [] })
   programs: string[];
 
+
+  @Prop({ type: [String], default: [] })
+  intake: string[];
+
   @Prop()
   universityDescription: string;
 

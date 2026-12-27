@@ -309,9 +309,11 @@ export class ScholarshipPackageService {
     country?: string;
     city?: string;
     program?: string;
+    intake?: string;
   }) {
     try {
-      const { country, city, program } = queryParams;
+      const { country, city, program, intake } = queryParams;
+
       const query: any = {};
 
       if (country) {
@@ -323,7 +325,16 @@ export class ScholarshipPackageService {
       }
 
       if (program) {
-        query.programs = { $in: [new RegExp(`^${program}$`, 'i')] };
+        query.programs = {
+          $in: [new RegExp(`^${program}$`, 'i')],
+        };
+      }
+
+      // Intake filter
+      if (intake) {
+        query.intake = {
+          $in: [new RegExp(`^${intake}$`, 'i')],
+        };
       }
 
       const result = await this.scholarshipPackageModel
@@ -332,7 +343,11 @@ export class ScholarshipPackageService {
         .exec();
 
       if (result.length === 0) {
-        return { success: false, count: result.length };
+        return {
+          success: false,
+          count: 0,
+          data: [],
+        };
       }
 
       return {
@@ -349,7 +364,7 @@ export class ScholarshipPackageService {
       }
 
       throw new InternalServerErrorException(
-        'Failed to fetch medical packages',
+        'Failed to fetch scholarship packages',
       );
     }
   }
